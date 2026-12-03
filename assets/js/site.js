@@ -412,7 +412,7 @@
       c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; gsap.to(img, { x: x * 24, y: y * 16, rotateY: x * 8, rotateX: -y * 8, duration: .8, ease: 'power3.out' }); });
       c.addEventListener('pointerleave', () => gsap.to(img, { x: 0, y: 0, rotateX: 0, rotateY: 0, duration: 1, ease: 'power3.out' }));
     });
-    $$('.btn--lime, .sound, .radio__play').forEach(b => {
+    [].forEach(b => { // magnetic pull removed: CTAs stay still and glow
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .18, y: (e.clientY - r.top - r.height / 2) * .3, duration: .5, ease: 'power3.out' }); });
       b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1,.5)' }));
     });
