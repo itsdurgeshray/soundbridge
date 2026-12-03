@@ -9,6 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/host.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/guest.webp" fetchpriority="high">
+<link rel="preload" as="font" href="assets/fonts/Nostard-Medium.ttf" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/hardware.css">
 <script>if(/[?&]figma\b/.test(location.search))document.documentElement.classList.add('figma');</script>
@@ -66,7 +69,7 @@
 
   <div class="hero__stage wrap" id="heroStage">
     <figure class="peer peer--host">
-      <img src="assets/img/host.jpg" alt="Producer recording in a home studio" width="928" height="1152">
+      <img src="assets/img/host.webp" alt="Producer recording in a home studio" width="928" height="1152" fetchpriority="high" decoding="async">
       <figcaption>
         <span class="peer__tag"><i class="dot dot--live"></i>Host</span>
         <span class="peer__city">Los Angeles</span>
@@ -74,7 +77,7 @@
       <div class="peer__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </figure>
     <figure class="peer peer--guest">
-      <img src="assets/img/guest.jpg" alt="Guitarist singing into a microphone in her bedroom" width="928" height="1152">
+      <img src="assets/img/guest.webp" alt="Guitarist singing into a microphone in her bedroom" width="928" height="1152" fetchpriority="high" decoding="async">
       <figcaption>
         <span class="peer__tag"><i class="dot dot--live"></i>Guest</span>
         <span class="peer__city">Tokyo</span>
@@ -90,9 +93,9 @@
   <div class="hero__foot wrap">
     <div class="hero__trust">
       <div class="faces">
-        <img src="assets/img/q/niknocturnal.jpg" alt="" width="40" height="40">
-        <img src="assets/img/q/bennjordan.jpg" alt="" width="40" height="40">
-        <img src="assets/img/q/tristanhutton.jpg" alt="" width="40" height="40">
+        <img src="assets/img/q/niknocturnal.webp" alt="" width="40" height="40">
+        <img src="assets/img/q/bennjordan.webp" alt="" width="40" height="40">
+        <img src="assets/img/q/tristanhutton.webp" alt="" width="40" height="40">
         <span class="faces__plus"><svg><use href="#i-plus"/></svg></span>
       </div>
       <p>Trusted by <b>888,888</b><br>producers worldwide.</p>
@@ -120,31 +123,31 @@
   <figure class="feature-quote wrap">
     <svg class="feature-quote__mark"><use href="#i-quote"/></svg>
     <blockquote>A solid, competent, fuss-free music production environment.</blockquote>
-    <figcaption><img src="assets/img/sos.png" alt="Sound On Sound" width="60" height="30"><span>Sound On Sound</span></figcaption>
+    <figcaption><img src="assets/img/sos.webp" alt="Sound On Sound" width="60" height="30" loading="lazy" decoding="async"><span>Sound On Sound</span></figcaption>
   </figure>
 
   <div class="marquee" data-speed="42">
     <div class="marquee__track">
-      <article class="quote"><p>I switched from Logic because SoundBridge is clean, simple, and to the point. It lets you focus on the music without distractions.</p><footer><img src="assets/img/q/plvmusic.jpg" alt=""><span><b>PLV Music</b>Creator</span></footer></article>
-      <article class="quote"><p>Love SoundBridge. Composed, recorded and mixed our entire first album in it.</p><footer><img src="assets/img/q/ATYPIC.webp" alt=""><span><b>ATYPIC</b>Band</span></footer></article>
-      <article class="quote"><p>I used SoundBridge to make my most viral song OIIA with nearly 2M views on YouTube!</p><footer><img src="assets/img/q/alien.jpg" alt=""><span><b>Alien</b>Creator</span></footer></article>
-      <article class="quote"><p>It's easy to use, accessible, and not overly complicated. Pretty awesome. Check it out.</p><footer><img src="assets/img/q/niknocturnal.jpg" alt=""><span><b>Nik Nocturnal</b>Creator</span></footer></article>
-      <article class="quote"><p>It's well designed, preconfigured in smart ways, and easy to learn. I've used every DAW out there but keep coming back to SoundBridge.</p><footer><img src="assets/img/q/ig.jpg" alt=""><span><b>InventiveGear</b>Creator</span></footer></article>
-      <article class="quote"><p>You won't see me in another DAW. I've released an EP and several singles in my first two years of recording!</p><footer><img src="assets/img/q/tristanhutton.jpg" alt=""><span><b>Tristan Hutton</b>Artist</span></footer></article>
-      <article class="quote"><p>It's definitely a great DAW, especially for an affordable price. I really liked the workflow of it.</p><footer><img src="assets/img/q/unorthodox.jpg" alt=""><span><b>Unorthodox</b>Creator</span></footer></article>
-      <article class="quote"><p>Simple yet flexible, able to cater to musicians of any level, especially to rising stars and hobbyists.</p><footer><img src="assets/img/q/luke.jpg" alt=""><span><b>Luke (WAN-0)</b>Artist</span></footer></article>
+      <article class="quote"><p>I switched from Logic because SoundBridge is clean, simple, and to the point. It lets you focus on the music without distractions.</p><footer><img src="assets/img/q/plvmusic.webp" alt="" loading="lazy" decoding="async"><span><b>PLV Music</b>Creator</span></footer></article>
+      <article class="quote"><p>Love SoundBridge. Composed, recorded and mixed our entire first album in it.</p><footer><img src="assets/img/q/ATYPIC-s.webp" alt="" loading="lazy" decoding="async"><span><b>ATYPIC</b>Band</span></footer></article>
+      <article class="quote"><p>I used SoundBridge to make my most viral song OIIA with nearly 2M views on YouTube!</p><footer><img src="assets/img/q/alien.webp" alt="" loading="lazy" decoding="async"><span><b>Alien</b>Creator</span></footer></article>
+      <article class="quote"><p>It's easy to use, accessible, and not overly complicated. Pretty awesome. Check it out.</p><footer><img src="assets/img/q/niknocturnal.webp" alt=""><span><b>Nik Nocturnal</b>Creator</span></footer></article>
+      <article class="quote"><p>It's well designed, preconfigured in smart ways, and easy to learn. I've used every DAW out there but keep coming back to SoundBridge.</p><footer><img src="assets/img/q/ig.webp" alt="" loading="lazy" decoding="async"><span><b>InventiveGear</b>Creator</span></footer></article>
+      <article class="quote"><p>You won't see me in another DAW. I've released an EP and several singles in my first two years of recording!</p><footer><img src="assets/img/q/tristanhutton.webp" alt=""><span><b>Tristan Hutton</b>Artist</span></footer></article>
+      <article class="quote"><p>It's definitely a great DAW, especially for an affordable price. I really liked the workflow of it.</p><footer><img src="assets/img/q/unorthodox.webp" alt="" loading="lazy" decoding="async"><span><b>Unorthodox</b>Creator</span></footer></article>
+      <article class="quote"><p>Simple yet flexible, able to cater to musicians of any level, especially to rising stars and hobbyists.</p><footer><img src="assets/img/q/luke.webp" alt="" loading="lazy" decoding="async"><span><b>Luke (WAN-0)</b>Artist</span></footer></article>
     </div>
   </div>
 
   <div class="trust wrap">
     <p class="trust__label">Trusted by</p>
     <ul class="trust__logos" role="list">
-      <li><img src="assets/img/sos.png" alt="Sound On Sound" height="26"></li>
-      <li><img src="assets/img/plugin-boutique.png" alt="Plugin Boutique" height="22"></li>
-      <li><img class="round" src="assets/img/q/microsoft.jpg" alt=""><span>Microsoft</span></li>
-      <li><img class="round" src="assets/img/q/huffpost.jpg" alt=""><span>HuffPost</span></li>
-      <li><img class="round" src="assets/img/q/bpb.jpg" alt=""><span>Bedroom Producer Blog</span></li>
-      <li><img class="round" src="assets/img/q/yourhomerecording.jpg" alt=""><span>Your Home Recording</span></li>
+      <li><img src="assets/img/sos.webp" alt="Sound On Sound" height="26" loading="lazy" decoding="async"></li>
+      <li><img src="assets/img/plugin-boutique.webp" alt="Plugin Boutique" height="22" loading="lazy" decoding="async"></li>
+      <li><img class="round" src="assets/img/q/microsoft.webp" alt="" loading="lazy" decoding="async"><span>Microsoft</span></li>
+      <li><img class="round" src="assets/img/q/huffpost.webp" alt="" loading="lazy" decoding="async"><span>HuffPost</span></li>
+      <li><img class="round" src="assets/img/q/bpb.webp" alt="" loading="lazy" decoding="async"><span>Bedroom Producer Blog</span></li>
+      <li><img class="round" src="assets/img/q/yourhomerecording.webp" alt="" loading="lazy" decoding="async"><span>Your Home Recording</span></li>
     </ul>
   </div>
 
@@ -211,10 +214,10 @@
   <div class="bento wrap">
     <article class="bx bx--guests">
       <div class="bx__viz guests" aria-hidden="true">
-        <div class="guests__host"><img src="assets/img/host.jpg" alt=""><span class="chip chip--lime">Host · Licensed</span></div>
+        <div class="guests__host"><img src="assets/img/host.webp" alt=""><span class="chip chip--lime">Host · Licensed</span></div>
         <div class="guests__grid">
-          <div class="gt"><img src="assets/img/guest.jpg" alt=""><span>Guest · Free</span></div>
-          <div class="gt"><img src="assets/img/drummer.jpg" alt=""><span>Guest · Free</span></div>
+          <div class="gt"><img src="assets/img/guest.webp" alt=""><span>Guest · Free</span></div>
+          <div class="gt"><img src="assets/img/drummer.webp" alt="" loading="lazy" decoding="async"><span>Guest · Free</span></div>
           <div class="gt gt--new"><span class="gt__ring"></span><span>Joining</span></div>
           <div class="gt gt--add"><svg><use href="#i-plus"/></svg><span>Invite</span></div>
         </div>
@@ -243,8 +246,8 @@
 
     <article class="bx bx--video">
       <div class="bx__viz call" aria-hidden="true">
-        <img class="call__main" src="assets/img/drummer.jpg" alt="">
-        <img class="call__pip" src="assets/img/host.jpg" alt="">
+        <img class="call__main" src="assets/img/drummer.webp" alt="" loading="lazy" decoding="async">
+        <img class="call__pip" src="assets/img/host.webp" alt="">
         <span class="call__rec"><i></i>Live</span>
         <div class="call__bar"><span class="call__talk"><svg><use href="#i-mic"/></svg>Talk</span><span class="call__lv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="call__mute">Auto-mute</span></div>
       </div>
@@ -288,9 +291,9 @@
 <section class="daw dark" id="daw">
   <div class="daw__pin">
     <div class="daw__scene" id="dawScene">
-      <img class="daw__room" src="assets/img/monitor.jpg" alt="SoundBridge running on a studio display" width="1376" height="768">
+      <img class="daw__room" src="assets/img/monitor.webp" alt="SoundBridge running on a studio display" width="1376" height="768" loading="lazy" decoding="async">
       <div class="daw__screen" id="dawScreen">
-        <img src="assets/img/interface-screen.jpg" alt="" width="1862" height="1048">
+        <img src="assets/img/interface-screen.webp" alt="" width="1862" height="1048" loading="lazy" decoding="async">
         <span class="daw__glare"></span>
       </div>
     </div>
@@ -321,7 +324,7 @@
     <div class="wrap tour__stage">
       <div class="screen" id="screen">
         <div class="screen__cam" id="screenCam">
-          <img src="assets/img/interface-screen.jpg" alt="SoundBridge interface" width="1862" height="1048">
+          <img src="assets/img/interface-screen.webp" alt="SoundBridge interface" width="1862" height="1048" loading="lazy" decoding="async">
           <button class="hot" data-i="0" style="left:61%;top:25%" aria-label="Sequencer"><span>1</span></button>
           <button class="hot" data-i="1" style="left:10%;top:20%" aria-label="Plugin Browser"><span>2</span></button>
           <button class="hot" data-i="2" style="left:92%;top:26%" aria-label="Insert Rack"><span>3</span></button>
@@ -491,7 +494,7 @@
   </div>
   <div class="wrap pcards">
     <article class="pcard pcard--rit" data-tilt>
-      <div class="pcard__media"><img src="assets/img/ritmix.png" alt="RitMix drum machine interface" width="1920" height="1080"></div>
+      <div class="pcard__media"><img src="assets/img/ritmix.webp" alt="RitMix drum machine interface" width="1920" height="1080" loading="lazy" decoding="async"></div>
       <div class="pcard__body">
         <h3>RitMix <span>Drum Machine</span></h3>
         <p>A true "2-for-1" drum machine: an MPC-style pad performer with a full 16-step sequencer in one tight workflow. Build beats fast, evolve patterns live, export MIDI straight into your project.</p>
@@ -499,7 +502,7 @@
       </div>
     </article>
     <article class="pcard pcard--re" data-tilt>
-      <div class="pcard__media"><img src="assets/img/reChord.png" alt="reChord arpeggiator interface" width="1920" height="1080"></div>
+      <div class="pcard__media"><img src="assets/img/reChord.webp" alt="reChord arpeggiator interface" width="1920" height="1080" loading="lazy" decoding="async"></div>
       <div class="pcard__body">
         <h3>reChord <span>Arpeggiator</span></h3>
         <p>A pocket-size arpeggiator that turns your chords into incredible melodies. Randomization, velocity sensitivity and beat re-triggering, all from a few knobs.</p>
@@ -511,7 +514,7 @@
 
 <!-- ============ REQUIREMENTS ============ -->
 <section class="reqs dark" id="requirements">
-  <div class="reqs__bg"><img src="assets/img/desk.jpg" alt="" width="1376" height="768"></div>
+  <div class="reqs__bg"><img src="assets/img/desk.webp" alt="" width="1376" height="768" loading="lazy" decoding="async"></div>
   <div class="wrap reqs__grid">
     <div>
       <p class="eyebrow eyebrow--violet">Minimum requirements</p>
@@ -555,17 +558,17 @@
   </div>
   <div class="wrap courses">
     <a class="course" href="#">
-      <div class="course__img"><img src="assets/img/edu-house.jpg" alt="Pad controller and bass synth" width="1000" height="746"><span class="course__n">01</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
+      <div class="course__img"><img src="assets/img/edu-house.webp" alt="Pad controller and bass synth" width="1000" height="746" loading="lazy" decoding="async"><span class="course__n">01</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
       <h3>House</h3>
       <p>Bouncy bass, solid kicks and the most modern House production techniques.</p>
     </a>
     <a class="course" href="#">
-      <div class="course__img"><img src="assets/img/edu-trap.jpg" alt="Drum machine with a lantern behind" width="1000" height="746"><span class="course__n">02</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
+      <div class="course__img"><img src="assets/img/edu-trap.webp" alt="Drum machine with a lantern behind" width="1000" height="746" loading="lazy" decoding="async"><span class="course__n">02</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
       <h3>Trap</h3>
       <p>Quit sounding generic. Build ethnic soundscapes with hints of the Far East.</p>
     </a>
     <a class="course" href="#">
-      <div class="course__img"><img src="assets/img/edu-ambient.jpg" alt="Modular synthesizer" width="1000" height="746"><span class="course__n">03</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
+      <div class="course__img"><img src="assets/img/edu-ambient.webp" alt="Modular synthesizer" width="1000" height="746" loading="lazy" decoding="async"><span class="course__n">03</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
       <h3>Ambient</h3>
       <p>Relaxing, psy-influenced ambient. Meditative soundscapes that put listeners in Zen.</p>
     </a>
@@ -575,7 +578,7 @@
 
 <!-- ============ FOOTER ============ -->
 <footer class="foot" id="foot">
-  <div class="foot__bg"><img src="assets/img/room.jpg" alt="" width="1584" height="672"></div>
+  <div class="foot__bg"><img src="assets/img/room.webp" alt="" width="1584" height="672" loading="lazy" decoding="async"></div>
 
   <div class="wrap foot__cta">
     <div>
@@ -609,16 +612,16 @@
     <div class="langs">
       <h4>Available in 10 languages</h4>
       <ul role="list">
-        <li><img src="assets/img/flags/united_kingdom.svg" alt="">English</li>
-        <li><img src="assets/img/flags/spain.svg" alt="">Español</li>
-        <li><img src="assets/img/flags/germany.svg" alt="">Deutsch</li>
-        <li><img src="assets/img/flags/portugal.svg" alt="">Português</li>
-        <li><img src="assets/img/flags/china.svg" alt="">中文</li>
-        <li><img src="assets/img/flags/russia.svg" alt="">Русский</li>
-        <li><img src="assets/img/flags/south_korea.svg" alt="">한국어</li>
-        <li><img src="assets/img/flags/japan.svg" alt="">日本語</li>
-        <li><img src="assets/img/flags/italy.svg" alt="">Italiano</li>
-        <li><img src="assets/img/flags/france.svg" alt="">Français</li>
+        <li><img src="assets/img/flags/united_kingdom.svg" alt="" loading="lazy" decoding="async">English</li>
+        <li><img src="assets/img/flags/spain.svg" alt="" loading="lazy" decoding="async">Español</li>
+        <li><img src="assets/img/flags/germany.svg" alt="" loading="lazy" decoding="async">Deutsch</li>
+        <li><img src="assets/img/flags/portugal.svg" alt="" loading="lazy" decoding="async">Português</li>
+        <li><img src="assets/img/flags/china.svg" alt="" loading="lazy" decoding="async">中文</li>
+        <li><img src="assets/img/flags/russia.svg" alt="" loading="lazy" decoding="async">Русский</li>
+        <li><img src="assets/img/flags/south_korea.svg" alt="" loading="lazy" decoding="async">한국어</li>
+        <li><img src="assets/img/flags/japan.svg" alt="" loading="lazy" decoding="async">日本語</li>
+        <li><img src="assets/img/flags/italy.svg" alt="" loading="lazy" decoding="async">Italiano</li>
+        <li><img src="assets/img/flags/france.svg" alt="" loading="lazy" decoding="async">Français</li>
       </ul>
     </div>
   </div>
@@ -629,7 +632,7 @@
 
   <div class="wrap foot__base">
     <span>© 2026, SoundBridge LLC. All rights reserved.</span>
-    <span class="foot__dev">Developed & maintained by <img src="assets/img/cyber_byte_logo.svg" alt="Cyber Byte" height="18"></span>
+    <span class="foot__dev">Developed & maintained by <img src="assets/img/cyber_byte_logo.svg" alt="Cyber Byte" height="18" loading="lazy" decoding="async"></span>
     <a class="foot__top" href="#top">Back to top <span><svg><use href="#i-arrow-up"/></svg></span></a>
   </div>
 </footer>
@@ -640,5 +643,6 @@
 <script src="assets/js/audio.js"></script>
 <script src="assets/js/hero-gl.js"></script>
 <script src="assets/js/site.js"></script>
+<script>if(document.documentElement.classList.contains('figma'))document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'});</script>
 </body>
 </html>

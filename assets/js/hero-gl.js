@@ -25,8 +25,8 @@ void main(){
   float inside=smoothstep(-.02,.04,t)*smoothstep(1.02,.96,t);
   vec3 col=vec3(0.);
   float amp=(70.+L*160.)*sc;
-  for(int i=0;i<30;i++){
-    float fi=float(i); float k=fi/29.;
+  for(int i=0;i<22;i++){
+    float fi=float(i); float k=fi/21.;
     float ph=h(fi*7.13)*6.283; float fr=2.+h(fi*3.1)*5.; float sp=.25+h(fi*1.7)*.6;
     float off=env*(amp*(k-.5)*1.15*sin(t*fr+T*sp+ph)+ (noise(t*6.+T*.5+fi)-.5)*36.*sc*(1.+L*2.))+arch+pull*env;
     float dist=abs(d-off);
@@ -64,7 +64,7 @@ void main(){
   const host = document.querySelector('.peer--host'), guest = document.querySelector('.peer--guest'), hero = document.getElementById('hero');
   let dpr = 1, W = 0, H = 0, mouse = [-9999, -9999], mS = 0, mT = 0, lvl = 0, visible = true;
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.5) * (figma ? 1.5 : 1);
+    dpr = figma ? 1.5 : Math.min(window.devicePixelRatio || 1, 1) * (window.innerWidth > 1600 ? .6 : window.innerWidth > 1100 ? .72 : .85);
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);

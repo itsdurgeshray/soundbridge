@@ -111,8 +111,8 @@
 .hfader{display:flex;flex-direction:column;align-items:center;gap:14px;height:100%}
 .hfader__slot{--p:38%;position:relative;flex:1;min-height:170px;width:34px;border-radius:20px;background:#111218;
   box-shadow:inset 0 4px 10px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.05),0 0 0 4px #1d1e26,0 0 0 5px rgba(0,0,0,.5),0 1px 0 5px rgba(255,255,255,.04)}
-.hfader__lv{position:absolute;bottom:14px;left:12px;width:2px;height:55%;border-radius:2px;background:linear-gradient(0deg,rgba(114,38,194,.2),#bb7bff 60%,#f6fd6b);box-shadow:0 0 8px rgba(187,123,255,.7);transition:height .08s linear}
-.hfader__lv--b{left:19px;height:45%}
+.hfader__lv{position:absolute;bottom:14px;left:12px;width:2px;height:72%;border-radius:2px;background:linear-gradient(0deg,rgba(114,38,194,.2),#bb7bff 60%,#f6fd6b);box-shadow:0 0 8px rgba(187,123,255,.7);transform-origin:50% 100%;transform:scaleY(.5)}
+.hfader__lv--b{left:19px}
 .hfader__cap{position:absolute;left:50%;top:var(--p);width:40px;height:24px;margin:-12px 0 0 -20px;border-radius:9px;
   background:linear-gradient(180deg,#55566284 0%,#3a3b46 18%,#2a2b34 60%,#202129 100%);
   box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -2px 2px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.7),0 8px 12px -2px rgba(0,0,0,.8)}

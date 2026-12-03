@@ -96,9 +96,9 @@
     WAVE[i] = Math.min(1, (env * .95 + sub + .08) * (.7 + .3 * Math.sin(i * .7) * Math.sin(i * .13)));
   }
   function drawWave(cv, shift, color, glow) {
-    const r = cv.getBoundingClientRect(); if (!r.width) return;
+    if (!sized(cv)) return;
     const d = Math.min(2, devicePixelRatio || 1);
-    if (cv.width !== Math.round(r.width * d)) { cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); }
+    if (cv.width !== cv._w || cv.height !== cv._h) { cv.width = cv._w; cv.height = cv._h; }
     const c = cv.getContext('2d'), w = cv.width, h = cv.height;
     c.clearRect(0, 0, w, h); c.fillStyle = color; c.shadowColor = color; c.shadowBlur = glow * d;
     const bw = Math.max(2, 2.5 * d), gap = 2 * d;
@@ -107,7 +107,11 @@
       c.fillRect(x, h / 2 - a, bw, a * 2);
     }
   }
-  const visible = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  const VIS = new WeakMap();
+  const io = new IntersectionObserver(es => es.forEach(e => VIS.set(e.target, e.isIntersecting)), { rootMargin: '120px 0px' });
+  const visible = el => { if (!el) return false; if (!VIS.has(el)) { VIS.set(el, false); io.observe(el); } return VIS.get(el); };
+  const ro = new ResizeObserver(es => es.forEach(e => { const t = e.target, d = Math.min(2, devicePixelRatio || 1); t._w = Math.round(e.contentRect.width * d); t._h = Math.round(e.contentRect.height * d); }));
+  const sized = cv => { if (!cv._ro) { cv._ro = 1; ro.observe(cv); } return cv._w > 0; };
 
   /* ---------- Collaboration Hub ---------- */
   const hub = $('#console');
@@ -133,24 +137,25 @@
     if (FIGMA) knob.set(1);
   }
 
-  /* ---------- live meters ---------- */
+  /* ---------- live meters (transform-only, gated by visibility) ---------- */
   const fbins = new Uint8Array(512);
   const peerM = $$('.peer__meter i'), faderLv = $$('.hfader__lv'), zeroM = $('#zeroMeter'), callLv = $$('.call__lv i');
   const eq = $('#radioEq'); let eqBars = [];
   if (eq) { for (let i = 0; i < 36; i++) eq.appendChild(document.createElement('i')); eqBars = $$('i', eq); }
-  const faders = $$('.hfader__slot');
+  const zHero = $('#hero'), zHub = $('#console'), zFx = $('#fxUnit'), zZero = $('.bx--zero'), zCall = $('.bx--video'), zRadio = $('.radio');
+  const sy = (el, v) => { el.style.transform = 'scaleY(' + Math.max(.08, Math.min(1, v)).toFixed(3) + ')'; };
+  let mt = 0;
   (function meterLoop(t) {
     requestAnimationFrame(meterLoop);
+    if (t - mt < 33) return; mt = t;
     const on = A() && A().on; if (on) A().freq(fbins);
-    const lvl = on ? (window.__sbLevel || A().level()) : 0;
+    const lvl = on ? (window.__sbLevel || 0) : 0;
     const idle = k => .22 + .16 * Math.sin(t / 380 + k * 1.3) * Math.sin(t / 900 + k);
-    peerM.forEach((m, i) => { const v = on ? fbins[4 + (i % 7) * 18] / 255 : idle(i); m.style.height = Math.max(12, Math.min(100, v * 110)) + '%'; });
-    const lv = on ? lvl : .3 + .08 * Math.sin(t / 500);
-    faderLv.forEach((f, i) => f.style.height = Math.min(88, 18 + lv * (80 - (i % 2) * 10)) + '%');
-    faders.forEach(f => f.style.setProperty('--p', (52 - lv * 20) + '%'));
-    if (zeroM) zeroM.style.width = Math.min(100, (on ? lvl * 110 : 30 + 18 * Math.abs(Math.sin(t / 320)) * Math.abs(Math.sin(t / 1300)))) + '%';
-    callLv.forEach((c, i) => c.style.height = Math.max(15, Math.min(100, (on ? fbins[6 + i * 10] / 255 : idle(i + 3)) * 110)) + '%');
-    eqBars.forEach((b, i) => b.style.height = Math.max(8, Math.min(100, (on ? fbins[2 + i * 5] / 255 * 105 : 10 + 14 * Math.abs(Math.sin(t / 600 + i * .5))))) + '%');
+    if (visible(zHero)) peerM.forEach((m, i) => sy(m, on ? fbins[4 + (i % 7) * 18] / 255 * 1.1 : idle(i)));
+    if (visible(zHub) || visible(zFx)) { const lv = on ? lvl : .3 + .08 * Math.sin(t / 500); faderLv.forEach((f, i) => sy(f, .2 + lv * (.8 - (i % 2) * .1))); }
+    if (zeroM && visible(zZero)) zeroM.style.transform = 'scaleX(' + Math.min(1, on ? lvl * 1.1 : .3 + .18 * Math.abs(Math.sin(t / 320)) * Math.abs(Math.sin(t / 1300))).toFixed(3) + ')';
+    if (visible(zCall)) callLv.forEach((c, i) => sy(c, on ? fbins[6 + i * 10] / 255 * 1.1 : idle(i + 3)));
+    if (visible(zRadio)) eqBars.forEach((b, i) => sy(b, on ? fbins[2 + i * 5] / 255 * 1.05 : .1 + .14 * Math.abs(Math.sin(t / 600 + i * .5))));
   })(0);
 
   /* ---------- bento demos ---------- */
@@ -217,8 +222,8 @@
     (function sLoop(t) {
       requestAnimationFrame(sLoop);
       if (!visible(scope)) return;
-      const r = scope.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
-      if (scope.width !== Math.round(r.width * d)) { scope.width = Math.round(r.width * d); scope.height = Math.round(r.height * d); }
+      if (!sized(scope)) return; const d = Math.min(2, devicePixelRatio || 1);
+      if (scope.width !== scope._w || scope.height !== scope._h) { scope.width = scope._w; scope.height = scope._h; }
       const c = scope.getContext('2d'), w = scope.width, h = scope.height, on = A() && A().on;
       c.clearRect(0, 0, w, h);
       c.strokeStyle = 'rgba(255,255,255,.05)'; c.lineWidth = 1;
@@ -239,38 +244,38 @@
   const IMG = 'assets/img/';
   const FEATURES = {
     collab: [
-      ['Collaboration Hub', 'A dedicated sequencer track and mixer channel. Select the remote master or non-destructive returns via our proprietary, zero-latency buffered engine.', 'collaboration_track.jpg'],
-      ['Webcam + Talkback', 'Integrated webcam and talkback mic with auto-dimming logic for clear communication without leaving your production environment.', 'webcam.jpg'],
-      ['Remote Control Plane', 'Bi-directional access to native parameters, plugins, and preferences. Remotely manage hardware I/O and buffer settings.', 'control_plane.jpg'],
-      ['Block Sync', 'Lasso and transfer timeline blocks instantly. Assets populate at the exact timecode on the remote peer’s workstation.', 'file_transfer.jpg'],
-      ['Sovereign Servers', 'Deploy your own Linux + CoTURN service to bypass subscriptions and keep total control of your infrastructure and data.', 'stun_turn.jpg']
+      ['Collaboration Hub', 'A dedicated sequencer track and mixer channel. Select the remote master or non-destructive returns via our proprietary, zero-latency buffered engine.', 'collaboration_track.webp'],
+      ['Webcam + Talkback', 'Integrated webcam and talkback mic with auto-dimming logic for clear communication without leaving your production environment.', 'webcam.webp'],
+      ['Remote Control Plane', 'Bi-directional access to native parameters, plugins, and preferences. Remotely manage hardware I/O and buffer settings.', 'control_plane.webp'],
+      ['Block Sync', 'Lasso and transfer timeline blocks instantly. Assets populate at the exact timecode on the remote peer’s workstation.', 'file_transfer.webp'],
+      ['Sovereign Servers', 'Deploy your own Linux + CoTURN service to bypass subscriptions and keep total control of your infrastructure and data.', 'stun_turn.webp']
     ],
     create: [
-      ['Native Sampling', '64-slot sampler on every MIDI track with round-robin, multi-layering, and slicing, plus zplane élastique pitch-shifting.', 'sampler.png'],
-      ['Pro Film Scoring', 'Native Ultra-HD video (AVC / HEVC / VVC) with frame-accurate scrubbing, linear track-locking, and high-bitrate playback.', 'cinema-grade-film-scoring.png'],
-      ['Track Teleprompter', 'Auto-scrolling teleprompter lanes on every track for vocalists and voiceover artists. No paper scripts.', 'teleprompter_comments.jpg'],
-      ['Advanced Comping', 'Build the perfect take with integrated take lists and linked groups. Audition segments with sample-accurate switching.', 'guest.jpg'],
-      ['Punch Recording', 'Precise punch-in/out points using loop markers, with automated recording gates and pre-roll monitoring.', 'drummer.jpg'],
-      ['Virtual Keyboard', 'Built-in QWERTY-to-MIDI keyboard with octave and velocity control, plus a real-time MIDI input LED.', 'host.jpg'],
-      ['Scale Modes', 'Snap MIDI to musical scales and save custom presets, with global scale-locking and grid highlighting.', 'edu-ambient.jpg'],
-      ['Fold Presets', 'Scale-aware piano roll folding for drum machines and samplers. Hide unused notes, program faster.', 'edu-trap.jpg'],
-      ['Visual Swing', 'Apply and visualize custom groove and swing templates on the grid with non-destructive timing offsets.', 'edu-house.jpg']
+      ['Native Sampling', '64-slot sampler on every MIDI track with round-robin, multi-layering, and slicing, plus zplane élastique pitch-shifting.', 'sampler.webp'],
+      ['Pro Film Scoring', 'Native Ultra-HD video (AVC / HEVC / VVC) with frame-accurate scrubbing, linear track-locking, and high-bitrate playback.', 'cinema-grade-film-scoring.webp'],
+      ['Track Teleprompter', 'Auto-scrolling teleprompter lanes on every track for vocalists and voiceover artists. No paper scripts.', 'teleprompter_comments.webp'],
+      ['Advanced Comping', 'Build the perfect take with integrated take lists and linked groups. Audition segments with sample-accurate switching.', 'guest.webp'],
+      ['Punch Recording', 'Precise punch-in/out points using loop markers, with automated recording gates and pre-roll monitoring.', 'drummer.webp'],
+      ['Virtual Keyboard', 'Built-in QWERTY-to-MIDI keyboard with octave and velocity control, plus a real-time MIDI input LED.', 'host.webp'],
+      ['Scale Modes', 'Snap MIDI to musical scales and save custom presets, with global scale-locking and grid highlighting.', 'edu-ambient.webp'],
+      ['Fold Presets', 'Scale-aware piano roll folding for drum machines and samplers. Hide unused notes, program faster.', 'edu-trap.webp'],
+      ['Visual Swing', 'Apply and visualize custom groove and swing templates on the grid with non-destructive timing offsets.', 'edu-house.webp']
     ],
     mix: [
-      ['Nested Groups', 'Unlimited nested folder and bus tracks. Simplify complex arrangements while keeping dedicated sub-mix control.', 'nested_group_tracks.jpg'],
-      ['Flexible Routing', 'Deep MIDI and audio matrix routing. Send any source to any destination with modular patch-bay logic.', 'desk.jpg'],
-      ['Pro Sidechaining', '‘MC’ and ‘SC’ indicators identify plugins with MIDI or Audio sidechain inputs. Route any source instantly.', 'knob.jpg'],
-      ['Linked Faders', 'Phase-locked fader groups keep relative balances across drum kits or orchestral sections.', 'interface-screen.jpg'],
-      ['Smooth Crossfades', 'Non-destructive crossfading in the sequencer and editors, with real-time fade curves.', 'sb-image.jpg'],
-      ['Strip Presets', 'Save and recall complete channel signal chains: gain staging, FX parameters, and routing logic.', 'scoring.jpg'],
-      ['Total MIDI Learn', 'Instant CC mapping for transport and parameters across all MIDI hardware, with global templates.', 'monitor.jpg']
+      ['Nested Groups', 'Unlimited nested folder and bus tracks. Simplify complex arrangements while keeping dedicated sub-mix control.', 'nested_group_tracks.webp'],
+      ['Flexible Routing', 'Deep MIDI and audio matrix routing. Send any source to any destination with modular patch-bay logic.', 'desk.webp'],
+      ['Pro Sidechaining', '‘MC’ and ‘SC’ indicators identify plugins with MIDI or Audio sidechain inputs. Route any source instantly.', 'knob.webp'],
+      ['Linked Faders', 'Phase-locked fader groups keep relative balances across drum kits or orchestral sections.', 'interface-screen.webp'],
+      ['Smooth Crossfades', 'Non-destructive crossfading in the sequencer and editors, with real-time fade curves.', 'sb-image.webp'],
+      ['Strip Presets', 'Save and recall complete channel signal chains: gain staging, FX parameters, and routing logic.', 'scoring.webp'],
+      ['Total MIDI Learn', 'Instant CC mapping for transport and parameters across all MIDI hardware, with global templates.', 'monitor.webp']
     ],
     space: [
-      ['Internationalization', 'Available in 10 languages: English, Spanish, German, Portuguese, Chinese, Russian, Korean, Japanese, Italian, and French.', 'globe.png'],
-      ['GUI Skin Editor', '34 designer presets with full Hue, Saturation, and Linear Exposure control, plus mono/multi-color FX skins.', 'custom_skins.png'],
-      ['Modular GUI', 'Fully detachable widgets for multi-monitor studios, with independent High-DPI scaling and window-state persistence.', 'room.jpg'],
-      ['Smart Tagging', 'Global tagging for plugins, samples, and directories, with custom meta-filters for instant retrieval.', 'interface-screen.jpg'],
-      ['Version History', 'Save project milestones with auto-backups and recovery points. Revisit arrangements without risk.', 'advanced_revisions.png']
+      ['Internationalization', 'Available in 10 languages: English, Spanish, German, Portuguese, Chinese, Russian, Korean, Japanese, Italian, and French.', 'globe.webp'],
+      ['GUI Skin Editor', '34 designer presets with full Hue, Saturation, and Linear Exposure control, plus mono/multi-color FX skins.', 'custom_skins.webp'],
+      ['Modular GUI', 'Fully detachable widgets for multi-monitor studios, with independent High-DPI scaling and window-state persistence.', 'room.webp'],
+      ['Smart Tagging', 'Global tagging for plugins, samples, and directories, with custom meta-filters for instant retrieval.', 'interface-screen.webp'],
+      ['Version History', 'Save project milestones with auto-backups and recovery points. Revisit arrangements without risk.', 'advanced_revisions.webp']
     ]
   };
   const car = $('#car'), track = $('#carTrack'), tabs = $('#featTabs');
@@ -291,7 +296,7 @@
     }
     function render(cat, anim) {
       list = FEATURES[cat];
-      track.innerHTML = list.map((f, i) => `<article class="fcard"><div class="fcard__img"><img src="${IMG + f[2]}" alt="${f[0]}" draggable="false"><span class="fcard__n">${String(i + 1).padStart(2, '0')}</span></div><div class="fcard__body"><h3>${f[0]}</h3><p>${f[1]}</p></div></article>`).join('');
+      track.innerHTML = list.map((f, i) => `<article class="fcard"><div class="fcard__img"><img src="${IMG + f[2]}" alt="${f[0]}" draggable="false" loading="lazy" decoding="async"><span class="fcard__n">${String(i + 1).padStart(2, '0')}</span></div><div class="fcard__body"><h3>${f[0]}</h3><p>${f[1]}</p></div></article>`).join('');
       bounds(); setX(0, 0);
       if (anim && G && !FIGMA) gsap.from($$('.fcard', track), { opacity: 0, x: 60, duration: .9, stagger: .06, ease: 'expo.out' });
     }
@@ -329,6 +334,16 @@
     G && ScrollTrigger.refresh();
   });
 
+  /* ---------- DAW pull-back ---------- */
+  if (G && !FIGMA && !REDUCED) gsap.matchMedia().add('(min-width:861px)', () => {
+    const scene = $('#dawScene');
+    const S = () => Math.max(1.6, innerWidth / (scene.offsetWidth * .4927) * 1.04);
+    const DY = () => (.5 - .3919) * scene.offsetHeight;
+    gsap.set(scene, { transformOrigin: '50% 39.19%' });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: '.daw__pin', start: 'top top', end: () => '+=' + innerHeight * 1.6, pin: true, scrub: true, invalidateOnRefresh: true } });
+    tl.fromTo(scene, { scale: S, y: DY }, { scale: 1, y: 0, ease: 'power2.inOut', duration: 1 })
+      .fromTo('#dawHead > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .08, duration: .35 }, .7);
+  });
   /* ---------- interface tour (hotspots + camera) ---------- */
   const REG = [[.384, .008, .838, .494], [.005, .008, .196, .39], [.851, .008, .996, .504], [.017, .389, .427, .871], [.682, .513, .983, .924], [.005, .885, .994, .986]];
   const TXT = [
@@ -416,13 +431,15 @@
     tr.parentNode.appendChild(tr.cloneNode(true)).setAttribute('aria-hidden', 'true');
     if (FIGMA || REDUCED) return;
     const tracks = $$('.marquee__track', m), speed = +m.dataset.speed || 50;
-    let x = 0, hover = false, vel = 0, last = performance.now();
+    let x = 0, hover = false, vel = 0, last = performance.now(), w = tracks[0].offsetWidth;
+    new ResizeObserver(() => { w = tracks[0].offsetWidth; }).observe(tracks[0]);
     m.addEventListener('pointerenter', () => hover = true); m.addEventListener('pointerleave', () => hover = false);
     lenis && lenis.on('scroll', e => { vel = Math.min(8, Math.abs(e.velocity)); });
     (function loop(now) {
       requestAnimationFrame(loop);
       const dt = Math.min(.05, (now - last) / 1000); last = now;
-      const w = tracks[0].offsetWidth; x += (hover ? speed * .12 : speed) * dt * (1 + vel * .25); vel *= .92; if (x >= w) x -= w;
+      if (!visible(m)) return;
+      x += (hover ? speed * .12 : speed) * dt * (1 + vel * .25); vel *= .92; if (x >= w) x -= w;
       tracks.forEach(t => t.style.transform = `translate3d(${-x}px,0,0)`);
     })(last);
   });
@@ -452,16 +469,6 @@
   }
   gsap.from('.feature-quote blockquote', { opacity: 0, y: 30, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.feature-quote', start: 'top 80%' } });
 
-  /* ---------- DAW pull-back ---------- */
-  gsap.matchMedia().add('(min-width:861px)', () => {
-    const scene = $('#dawScene');
-    const S = () => Math.max(1.6, innerWidth / (scene.offsetWidth * .4927) * 1.04);
-    const DY = () => (.5 - .3919) * scene.offsetHeight;
-    gsap.set(scene, { transformOrigin: '50% 39.19%' });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '.daw__pin', start: 'top top', end: () => '+=' + innerHeight * 1.6, pin: true, scrub: true, invalidateOnRefresh: true } });
-    tl.fromTo(scene, { scale: S, y: DY }, { scale: 1, y: 0, ease: 'power2.inOut', duration: 1 })
-      .fromTo('#dawHead > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: .08, duration: .35 }, .7);
-  });
   $$('[data-count]').forEach(el => { const o = { v: 0 }; gsap.to(o, { v: +el.dataset.count, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => el.textContent = Math.round(o.v) }); });
 
   /* ---------- footer ---------- */
@@ -470,8 +477,9 @@
   gsap.fromTo('.foot__giant img', { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: .08, ease: 'none', scrollTrigger: { trigger: '.foot__giant', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 
   /* ---------- reveals ---------- */
-  const groups = ['.eyebrow:not(.daw .eyebrow)', '.h2:not(.daw .h2)', '.lead:not(.daw .lead)', '.trust', '.hw', '.bx', '.hostband', '.specs > div', '.plan', '.pcard', '.req', '.course', '.foot__cta > *', '.foot__panel', '.tour__stage', '.car__foot'];
-  $$(groups.join(',')).forEach(el => { if (!el.closest('.hero')) el.classList.add('rv'); });
+  const groups = ['.eyebrow:not(.daw .eyebrow)', '.h2:not(.daw .h2)', '.lead:not(.daw .lead)', '.trust', '.hw', '.bx', '.hostband', '.specs > div', '.plan', '.pcard', '.req', '.course', '.foot__cta > *', '.foot__panel', '.car__foot'];
+  $$(groups.join(',')).forEach(el => { if (!el.closest('.hero, .tour, .daw')) el.classList.add('rv'); });
   ScrollTrigger.batch('.rv', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: .08, ease: 'expo.out', overwrite: true }) });
-  addEventListener('load', () => ScrollTrigger.refresh());
+  ScrollTrigger.sort();
+  addEventListener('load', () => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
 })();
