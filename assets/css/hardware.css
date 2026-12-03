@@ -1,0 +1,211 @@
+/* =========================================================
+   Hardware components: chassis, modules, knobs, keys, fader,
+   grille and recessed display. Light comes from the top-left.
+   ========================================================= */
+.hw{
+  --chassis-a:#2e303c;--chassis-b:#1d1e27;
+  --mod-a:#2d2e3a;--mod-b:#22232c;
+  --ink-hw:#eceef4;--mut-hw:#9b9dab;
+  position:relative;isolation:isolate;padding:22px 26px 26px;border-radius:46px;
+  background:linear-gradient(180deg,var(--chassis-a) 0%,#262733 50%,var(--chassis-b) 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.11),
+    inset 0 -2px 1px rgba(0,0,0,.45),
+    inset 1px 0 0 rgba(255,255,255,.03),
+    0 0 0 1px rgba(0,0,0,.65),
+    0 2px 3px rgba(0,0,0,.4),
+    0 30px 40px -20px rgba(0,0,0,.7),
+    0 80px 120px -50px rgba(0,0,0,.95);
+  color:var(--ink-hw);
+}
+.hw::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:radial-gradient(90% 70% at 15% 0%,rgba(255,255,255,.07),transparent 60%),radial-gradient(60% 50% at 100% 100%,rgba(114,38,194,.10),transparent 70%)}
+.hw::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+.hw__head{display:flex;justify-content:space-between;align-items:center;padding:4px 10px 20px}
+.hw__brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-hw)}
+.hw__brand img{opacity:.9}
+.hw__model{font-family:var(--sans);font-size:10.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--mut-hw)}
+
+.hw__row{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.hw--fx .hw__row{grid-template-columns:1fr 1.12fr}
+
+/* module plate */
+.mod{position:relative;border-radius:34px;padding:22px;
+  background:linear-gradient(180deg,var(--mod-a),var(--mod-b));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.13),
+    inset 0 -1.5px 0 rgba(0,0,0,.5),
+    0 0 0 1px rgba(0,0,0,.6),
+    0 0 0 6px rgba(0,0,0,.16),
+    0 2px 2px rgba(0,0,0,.35),
+    0 22px 30px -16px rgba(0,0,0,.8)}
+.mod::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(80% 60% at 20% 0%,rgba(255,255,255,.05),transparent 60%)}
+
+.hw__big{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-hw);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.hw__lbl{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#dcdee6;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+
+/* ---------- knob ---------- */
+.hk{--s:56px;--a:-135deg;position:relative;width:var(--s);height:var(--s);border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
+.hk:active{cursor:grabbing}
+.hk--sm{--s:44px}.hk--md{--s:78px}.hk--lg{--s:150px}
+.hk__shadow{position:absolute;inset:6% -4% -12% 8%;border-radius:50%;background:rgba(0,0,0,.75);filter:blur(calc(var(--s) * .09));pointer-events:none}
+.hk__cap{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--a));
+  background:
+    repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.014) 0 1px,transparent 1px 2.6px),
+    radial-gradient(130% 130% at 32% 14%,#3c3d4b 0%,#2c2d38 40%,#202129 78%,#1b1c23 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255,255,255,.09),
+    inset 0 -5px 10px rgba(0,0,0,.45),
+    0 0 0 1px rgba(0,0,0,.7),
+    0 1px 1px rgba(0,0,0,.5)}
+/* fixed rim light (does not rotate) */
+.hk::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;padding:1.4px;
+  background:conic-gradient(from 210deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 18%,rgba(255,255,255,0) 40%,rgba(255,255,255,0) 60%,rgba(255,255,255,.12) 80%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hk::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;background:radial-gradient(70% 55% at 34% 18%,rgba(255,255,255,.08),transparent 70%)}
+.hk__ind{position:absolute;left:50%;top:9%;width:max(3px,calc(var(--s) * .035));height:28%;transform:translateX(-50%);border-radius:4px;background:#f3f4f8;box-shadow:0 0 6px rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.5)}
+.hk--sm .hk__ind{top:12%;height:34%}
+.hk.is-hot .hk__ind{background:var(--lime);box-shadow:0 0 10px rgba(246,253,107,.7)}
+.hk:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
+
+/* dial: scale ring + big knob */
+.hk-dial{--d:230px;position:relative;width:var(--d);height:var(--d);display:grid;place-items:center}
+.hk-scale{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hk-scale line{stroke:rgba(225,228,238,.55);stroke-width:1.3;stroke-linecap:round}
+.hk-scale line.mj{stroke:rgba(235,237,245,.85);stroke-width:1.6}
+.hk-scale line.on{stroke:var(--lime);filter:drop-shadow(0 0 3px rgba(246,253,107,.7))}
+.hk-dial__min,.hk-dial__max{position:absolute;font-family:var(--sans);font-size:19px;font-weight:400;color:#cfd2dc;letter-spacing:.01em;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.hk-dial__min{left:2%;bottom:6%}
+.hk-dial__max{right:2%;bottom:6%}
+
+/* ---------- hardware buttons ---------- */
+.hbtn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#d6d8e1;
+  background:linear-gradient(180deg,#363743 0%,#2a2b35 55%,#24252e 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.16),
+    inset 0 -2px 3px rgba(0,0,0,.35),
+    0 0 0 1px rgba(0,0,0,.65),
+    0 2px 2px rgba(0,0,0,.45),
+    0 10px 16px -8px rgba(0,0,0,.85);
+  transition:color .25s,box-shadow .2s,background .2s,transform .12s}
+.hbtn::before{content:"";position:absolute;inset:-6px;border-radius:inherit;z-index:-1;background:#1a1b22;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.7),inset 0 -1px 0 rgba(255,255,255,.05),0 1px 0 rgba(255,255,255,.05)}
+.hbtn:hover{color:#fff}
+.hbtn:active,.hbtn.on,.hbtn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#22232b,#2b2c36);
+  box-shadow:inset 0 3px 6px rgba(0,0,0,.6),inset 0 -1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(0,0,0,.7);
+  transform:translateY(1px);color:var(--lime)}
+.hbtn--pill{height:54px;padding:0 26px;border-radius:999px;min-width:150px}
+.hbtn--round{width:56px;height:56px;border-radius:50%}
+.hbtn--round svg{width:22px;height:22px}
+.hbtn--key{height:46px;padding:0 12px 0 28px;border-radius:12px;font-size:10px;letter-spacing:.08em;justify-content:flex-start;text-align:left;line-height:1.15}
+.hbtn--key::before{inset:-4px;border-radius:15px}
+.hbtn--key .led{position:absolute;left:11px;top:50%;margin-top:-3px}
+.led{width:6px;height:6px;border-radius:50%;flex:none;background:#3a3b45;box-shadow:inset 0 1px 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06);transition:background .25s,box-shadow .25s}
+.hbtn.on .led,.hbtn[aria-pressed="true"] .led{background:var(--lime);box-shadow:0 0 8px rgba(246,253,107,.9),0 0 2px #fff}
+
+/* ---------- fader ---------- */
+.hfader{display:flex;flex-direction:column;align-items:center;gap:14px;height:100%}
+.hfader__slot{--p:38%;position:relative;flex:1;min-height:170px;width:34px;border-radius:20px;background:#111218;
+  box-shadow:inset 0 4px 10px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.05),0 0 0 4px #1d1e26,0 0 0 5px rgba(0,0,0,.5),0 1px 0 5px rgba(255,255,255,.04)}
+.hfader__lv{position:absolute;bottom:14px;left:12px;width:2px;height:55%;border-radius:2px;background:linear-gradient(0deg,rgba(114,38,194,.2),#bb7bff 60%,#f6fd6b);box-shadow:0 0 8px rgba(187,123,255,.7);transition:height .08s linear}
+.hfader__lv--b{left:19px;height:45%}
+.hfader__cap{position:absolute;left:50%;top:var(--p);width:40px;height:24px;margin:-12px 0 0 -20px;border-radius:9px;
+  background:linear-gradient(180deg,#55566284 0%,#3a3b46 18%,#2a2b34 60%,#202129 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3),inset 0 -2px 2px rgba(0,0,0,.4),0 0 0 1px rgba(0,0,0,.7),0 8px 12px -2px rgba(0,0,0,.8)}
+.hfader__cap::after{content:"";position:absolute;left:11px;right:11px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#eef0f5;box-shadow:0 0 6px rgba(255,255,255,.5)}
+
+/* ---------- speaker grille ---------- */
+.grille{height:58px;border-radius:14px;
+  background:
+    radial-gradient(circle at 50% 42%,#0b0b10 0 3.3px,transparent 3.9px) 0 0/19px 19px,
+    radial-gradient(circle at 50% 62%,rgba(255,255,255,.07) 0 3.6px,transparent 4.2px) 0 0/19px 19px;
+  -webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+
+/* ---------- recessed display ---------- */
+.hscreen{position:relative;border-radius:26px;padding:16px 18px 14px;background:#0d0e13;overflow:hidden;
+  box-shadow:inset 0 4px 12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(0,0,0,.95),0 0 0 5px #1e1f27,0 0 0 6px rgba(0,0,0,.45),0 1px 0 6px rgba(255,255,255,.05)}
+.hscreen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,0) 38%),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
+.hscreen__lane{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:8px;height:60px}
+.hscreen__lane+.hscreen__lane{border-top:1px dashed rgba(255,255,255,.06)}
+.hscreen__lane span{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#6f7181}
+.hscreen__lane canvas{width:100%;height:52px}
+.hscreen__foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.hscreen__val{font-family:var(--sans);font-size:22px;color:#e9ebf2}
+.hscreen__val b{font-weight:400;color:#ff9aa0;transition:color .3s}
+.hscreen__val small{font-size:12px;color:#7a7c8b;letter-spacing:.06em}
+.hscreen__state{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7a7c8b}
+.is-synced .hscreen__val b{color:var(--lime)}
+.is-synced .hscreen__state{color:var(--lime)}
+.hscreen--scope{height:130px;padding:0}
+.hscreen--scope canvas{width:100%;height:100%;display:block}
+.hscreen__tl,.hscreen__tr{position:absolute;top:14px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7a7c8b;z-index:1}
+.hscreen__tl{left:20px;color:#d7d9e2}.hscreen__tr{right:20px}
+.hscreen__tr.on{color:var(--lime)}
+
+/* ---------- sync module layout ---------- */
+.mod--sync{display:grid;grid-template-columns:auto 1fr 50px;grid-template-rows:auto 1fr auto;gap:10px 14px;min-height:340px}
+.mod--sync .mod__small{grid-column:1;grid-row:1;display:flex;align-items:center;gap:14px}
+.mod--sync>.hw__big{grid-column:1;grid-row:2;align-self:center}
+.mod--sync .hk-dial{grid-column:2;grid-row:1/4;justify-self:center;align-self:center;--d:220px}
+.mod--sync .hk--lg{--s:140px}
+.mod--sync #syncBtn{grid-column:1;grid-row:3;align-self:end;justify-self:start;min-width:128px;margin:0 0 6px 6px}
+.mod--sync .hbtn--round{grid-column:2;grid-row:3;justify-self:end;align-self:end;margin:0 4px 6px 0;z-index:1}
+.mod--sync .hfader{grid-column:3;grid-row:1/4}
+.mod--screen{display:flex;flex-direction:column;gap:16px}
+.mod--screen .hscreen{margin:6px;flex:1}
+
+/* fx */
+.mod--sel{padding:24px}
+.fxsel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod--amt{display:grid;grid-template-columns:1fr 50px;grid-template-rows:auto 1fr auto;gap:8px 14px}
+.mod--amt>.hw__big{grid-column:1;grid-row:1;font-size:22px;min-height:1.2em}
+.mod--amt .hk-dial{grid-column:1;grid-row:2;justify-self:center;--d:210px}
+.mod--amt .hk--lg{--s:132px}
+.mod--amt #fxBypass{grid-column:1;grid-row:3;justify-self:start;margin:0 0 6px 6px;min-width:128px}
+.mod--amt .hfader{grid-column:2;grid-row:1/4}
+.mod--scope{margin-top:18px;padding:14px}
+.mod--scope .hscreen{margin:6px}
+
+@media (max-width:1250px) and (min-width:1101px){
+  .mod--sync .hk-dial,.mod--amt .hk-dial{--d:190px}
+  .mod--sync .hk--lg,.mod--amt .hk--lg{--s:118px}
+}
+@media (max-width:760px){
+  .hw{padding:16px 14px 16px;border-radius:34px}
+  .hw__head{padding:4px 8px 16px}
+  .hw__model{letter-spacing:.2em;font-size:9.5px}
+  .hw__row,.hw--fx .hw__row{grid-template-columns:1fr}
+  .mod{border-radius:28px;padding:18px}
+  .mod--sync{min-height:0;grid-template-columns:auto 1fr 40px}
+  .mod--sync .hk-dial,.mod--amt .hk-dial{--d:180px}
+  .mod--sync .hk--lg,.mod--amt .hk--lg{--s:112px}
+  .mod--sync>.hw__big{grid-row:2;writing-mode:horizontal-tb}
+  .hk-dial__min,.hk-dial__max{font-size:15px}
+  .hbtn--pill{height:46px;min-width:0!important;padding:0 18px;font-size:11.5px}
+  .hbtn--round{width:46px;height:46px}
+  .hfader__slot{min-height:140px;width:28px}
+  .hfader__lv{left:9px}.hfader__lv--b{left:16px}
+  .hfader__cap{width:34px;margin-left:-17px}
+  .fxsel{grid-template-columns:repeat(3,1fr);gap:12px}
+  .hbtn--key{height:44px;font-size:9px;padding:0 6px 0 22px}
+  .hbtn--key .led{left:8px}
+  .hw__big{font-size:22px}
+}
+@media (max-width:420px){
+  .mod--sync{grid-template-columns:1fr 40px;grid-template-rows:auto auto auto auto}
+  .mod--sync .mod__small{grid-column:1;grid-row:1}
+  .mod--sync>.hw__big{grid-column:1;grid-row:1;justify-self:end;align-self:center}
+  .mod--sync .hk-dial{grid-column:1;grid-row:2}
+  .mod--sync #syncBtn{grid-column:1;grid-row:3;justify-self:start}
+  .mod--sync .hbtn--round{grid-column:1;grid-row:3;justify-self:end}
+  .mod--sync .hfader{grid-column:2;grid-row:1/4}
+  .fxsel{grid-template-columns:repeat(2,1fr)}
+}
+.mod--sel{display:flex}
+.fxsel{flex:1;grid-auto-rows:1fr;align-content:stretch}
+.fxsel .hbtn--key{height:auto;min-height:46px}
+@media (max-width:980px){.hw__row,.hw--fx .hw__row{grid-template-columns:1fr}.hw{max-width:680px;margin-inline:auto;width:100%}}

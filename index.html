@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundBridge DAW: Zero-Latency Remote Recording</title>
+<meta name="description" content="Record with musicians anywhere using zero-latency local monitoring and sample-accurate synchronization.">
+<link rel="icon" href="assets/img/sb-logo-light.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/hardware.css">
+<script>if(/[?&]figma\b/.test(location.search))document.documentElement.classList.add('figma');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM12 4.3 21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z" fill="currentColor"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5c1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5.1c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z" fill="currentColor"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.5 1a15.7 15.7 0 0 0-5 0L9 4a17 17 0 0 0-4.3 1.3C2 9.4 1.3 13.3 1.6 17.2A17 17 0 0 0 6.9 20l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.6 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.8a17 17 0 0 0 5.3-2.8c.4-4.5-.7-8.4-3.1-11.9zM8.7 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.6"/><rect x="16.5" y="14" width="4" height="6" rx="1.6"/></g></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></symbol>
+    <symbol id="i-quote" viewBox="0 0 32 24"><path d="M0 24V14C0 6 4 1.4 12 0l1.4 3.4C9 4.8 7 7.6 6.8 11.4H13V24zm19 0V14c0-8 4-12.6 12-14l1 3.4c-4.4 1.4-6.4 4.2-6.6 8H32V24z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top" aria-label="SoundBridge home">
+    <img src="assets/img/sb-logo-light.svg" alt="" width="28" height="28">
+    <img class="nav__word" src="assets/img/sb-brand-light.svg" alt="SoundBridge" width="118" height="18">
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a href="#software">Software</a>
+    <a href="#education">Education</a>
+    <a href="#">Blog</a>
+    <a href="#">Activation</a>
+  </nav>
+  <div class="nav__cta">
+    <a class="nav__signin" href="#">Sign In</a>
+    <a class="btn btn--lime btn--sm" href="#pricing"><span class="btn__label" data-label="Try SoundBridge">Try SoundBridge</span></a>
+    <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <a href="#software">Software</a><a href="#education">Education</a><a href="#">Blog</a><a href="#">Activation</a><a href="#">Sign In</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <canvas class="hero__gl" id="heroGL" aria-hidden="true"></canvas>
+
+  <div class="hero__stage wrap" id="heroStage">
+    <figure class="peer peer--host">
+      <img src="assets/img/host.jpg" alt="Producer recording in a home studio" width="928" height="1152">
+      <figcaption>
+        <span class="peer__tag"><i class="dot dot--live"></i>Host</span>
+        <span class="peer__city">Los Angeles</span>
+      </figcaption>
+      <div class="peer__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </figure>
+    <figure class="peer peer--guest">
+      <img src="assets/img/guest.jpg" alt="Guitarist singing into a microphone in her bedroom" width="928" height="1152">
+      <figcaption>
+        <span class="peer__tag"><i class="dot dot--live"></i>Guest</span>
+        <span class="peer__city">Tokyo</span>
+      </figcaption>
+      <div class="peer__meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </figure>
+    <div class="hero__readout" aria-hidden="true">
+      <span class="readout__k">Local monitoring</span>
+      <span class="readout__v"><b>0.0</b> ms</span>
+    </div>
+  </div>
+
+  <div class="hero__foot wrap">
+    <div class="hero__trust">
+      <div class="faces">
+        <img src="assets/img/q/niknocturnal.jpg" alt="" width="40" height="40">
+        <img src="assets/img/q/bennjordan.jpg" alt="" width="40" height="40">
+        <img src="assets/img/q/tristanhutton.jpg" alt="" width="40" height="40">
+        <span class="faces__plus"><svg><use href="#i-plus"/></svg></span>
+      </div>
+      <p>Trusted by <b>888,888</b><br>producers worldwide.</p>
+    </div>
+    <h1 class="hero__title">
+      <span class="ln"><span class="ln__in">Zero-latency</span></span>
+      <span class="ln"><span class="ln__in">remote tracking</span></span>
+    </h1>
+    <div class="hero__aside">
+      <p>Record with musicians anywhere using zero-latency local monitoring and sample-accurate synchronization. Take bi-directional control of remote plugins and audio hardware.</p>
+      <div class="hero__actions">
+        <a class="btn btn--lime" href="#pricing"><span class="btn__label" data-label="Try SoundBridge">Try SoundBridge</span><span class="btn__port"><svg><use href="#i-arrow"/></svg></span></a>
+        <button class="sound" id="soundBtn" data-sound aria-pressed="false" aria-label="Play the demo loop">
+          <span class="sound__ic"><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-pause"><use href="#i-pause"/></svg></span>
+          <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound__t">Hear the bridge</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section class="press light" id="press">
+  <figure class="feature-quote wrap">
+    <svg class="feature-quote__mark"><use href="#i-quote"/></svg>
+    <blockquote>A solid, competent, fuss-free music production environment.</blockquote>
+    <figcaption><img src="assets/img/sos.png" alt="Sound On Sound" width="60" height="30"><span>Sound On Sound</span></figcaption>
+  </figure>
+
+  <div class="marquee" data-speed="42">
+    <div class="marquee__track">
+      <article class="quote"><p>I switched from Logic because SoundBridge is clean, simple, and to the point. It lets you focus on the music without distractions.</p><footer><img src="assets/img/q/plvmusic.jpg" alt=""><span><b>PLV Music</b>Creator</span></footer></article>
+      <article class="quote"><p>Love SoundBridge. Composed, recorded and mixed our entire first album in it.</p><footer><img src="assets/img/q/ATYPIC.webp" alt=""><span><b>ATYPIC</b>Band</span></footer></article>
+      <article class="quote"><p>I used SoundBridge to make my most viral song OIIA with nearly 2M views on YouTube!</p><footer><img src="assets/img/q/alien.jpg" alt=""><span><b>Alien</b>Creator</span></footer></article>
+      <article class="quote"><p>It's easy to use, accessible, and not overly complicated. Pretty awesome. Check it out.</p><footer><img src="assets/img/q/niknocturnal.jpg" alt=""><span><b>Nik Nocturnal</b>Creator</span></footer></article>
+      <article class="quote"><p>It's well designed, preconfigured in smart ways, and easy to learn. I've used every DAW out there but keep coming back to SoundBridge.</p><footer><img src="assets/img/q/ig.jpg" alt=""><span><b>InventiveGear</b>Creator</span></footer></article>
+      <article class="quote"><p>You won't see me in another DAW. I've released an EP and several singles in my first two years of recording!</p><footer><img src="assets/img/q/tristanhutton.jpg" alt=""><span><b>Tristan Hutton</b>Artist</span></footer></article>
+      <article class="quote"><p>It's definitely a great DAW, especially for an affordable price. I really liked the workflow of it.</p><footer><img src="assets/img/q/unorthodox.jpg" alt=""><span><b>Unorthodox</b>Creator</span></footer></article>
+      <article class="quote"><p>Simple yet flexible, able to cater to musicians of any level, especially to rising stars and hobbyists.</p><footer><img src="assets/img/q/luke.jpg" alt=""><span><b>Luke (WAN-0)</b>Artist</span></footer></article>
+    </div>
+  </div>
+
+  <div class="trust wrap">
+    <p class="trust__label">Trusted by</p>
+    <ul class="trust__logos" role="list">
+      <li><img src="assets/img/sos.png" alt="Sound On Sound" height="26"></li>
+      <li><img src="assets/img/plugin-boutique.png" alt="Plugin Boutique" height="22"></li>
+      <li><img class="round" src="assets/img/q/microsoft.jpg" alt=""><span>Microsoft</span></li>
+      <li><img class="round" src="assets/img/q/huffpost.jpg" alt=""><span>HuffPost</span></li>
+      <li><img class="round" src="assets/img/q/bpb.jpg" alt=""><span>Bedroom Producer Blog</span></li>
+      <li><img class="round" src="assets/img/q/yourhomerecording.jpg" alt=""><span>Your Home Recording</span></li>
+    </ul>
+  </div>
+
+  <h2 class="statement wrap" id="statement">
+    <span>Make tracks.</span>
+    <span>Collaborate live.</span>
+    <span class="statement__dim">Finish records worldwide.</span>
+  </h2>
+</section>
+
+<!-- ============ COLLABORATION ============ -->
+<section class="collab dark" id="software">
+  <div class="wrap collab__top">
+    <div class="collab__intro">
+      <p class="eyebrow eyebrow--violet">Patent-pending Virtual Collaboration</p>
+      <h2 class="h2">Create.<br>Together.</h2>
+      <p class="lead">Record, produce, and collaborate with musicians worldwide using studio-accurate, sample-synchronized technology built directly into SoundBridge.</p>
+      <p class="collab__hint"><span class="hint-dot"></span>Turn the Sync knob or press Engage.</p>
+    </div>
+
+    <!-- Hardware: Collaboration Hub -->
+    <div class="hw" id="console">
+      <div class="hw__head">
+        <span class="hw__brand"><img src="assets/img/sb-logo-light.svg" alt="" width="20" height="20">SoundBridge</span>
+        <span class="hw__model">Collaboration Hub</span>
+      </div>
+      <div class="hw__row">
+        <div class="mod mod--sync">
+          <div class="mod__small">
+            <div class="hk hk--sm" data-knob="trim" data-value=".62" role="slider" tabindex="0" aria-label="Talkback level"><div class="hk__shadow"></div><div class="hk__cap"><i class="hk__ind"></i></div></div>
+            <span class="hw__lbl">Talk</span>
+          </div>
+          <span class="hw__big">Sync</span>
+          <div class="hk-dial">
+            <svg class="hk-scale" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <span class="hk-dial__min">-142</span>
+            <span class="hk-dial__max">0</span>
+            <div class="hk hk--lg" id="syncKnob" role="slider" tabindex="0" aria-label="Sync" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hk__shadow"></div><div class="hk__cap"><i class="hk__ind"></i></div></div>
+          </div>
+          <button class="hbtn hbtn--pill" id="syncBtn"><i class="led"></i><span>Engage</span></button>
+          <button class="hbtn hbtn--round" data-sound aria-pressed="false" aria-label="Monitor the demo loop"><svg><use href="#i-headphones"/></svg></button>
+          <div class="hfader" aria-hidden="true">
+            <div class="hfader__slot"><i class="hfader__lv"></i><i class="hfader__lv hfader__lv--b"></i><span class="hfader__cap"></span></div>
+            <span class="hw__lbl">Out</span>
+          </div>
+        </div>
+        <div class="mod mod--screen">
+          <div class="grille" aria-hidden="true"></div>
+          <span class="hw__big">Lanes</span>
+          <div class="hscreen">
+            <div class="hscreen__lane"><span>Host</span><canvas id="waveHost"></canvas></div>
+            <div class="hscreen__lane"><span>Guest</span><canvas id="waveGuest"></canvas></div>
+            <div class="hscreen__foot">
+              <span class="hscreen__val"><b id="offsetVal">-142</b> <small id="offsetUnit">ms</small></span>
+              <span class="hscreen__state" id="syncStatus">Unsynced</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live micro-demo bento -->
+  <div class="bento wrap">
+    <article class="bx bx--guests">
+      <div class="bx__viz guests" aria-hidden="true">
+        <div class="guests__host"><img src="assets/img/host.jpg" alt=""><span class="chip chip--lime">Host · Licensed</span></div>
+        <div class="guests__grid">
+          <div class="gt"><img src="assets/img/guest.jpg" alt=""><span>Guest · Free</span></div>
+          <div class="gt"><img src="assets/img/drummer.jpg" alt=""><span>Guest · Free</span></div>
+          <div class="gt gt--new"><span class="gt__ring"></span><span>Joining</span></div>
+          <div class="gt gt--add"><svg><use href="#i-plus"/></svg><span>Invite</span></div>
+        </div>
+      </div>
+      <div class="bx__txt"><h3>Unlimited free guests</h3><p>Invite unlimited Guests using SoundBridge FREE. No subscriptions or shared credentials required.</p></div>
+    </article>
+
+    <article class="bx bx--sync">
+      <div class="bx__viz syncviz" aria-hidden="true">
+        <div class="syncviz__lane"><span>Host</span><div class="syncviz__wave" data-wave="a"></div></div>
+        <div class="syncviz__lane"><span>Guest</span><div class="syncviz__wave syncviz__wave--g" data-wave="b"></div></div>
+        <div class="syncviz__cursor"></div>
+        <span class="syncviz__tag">0 samples</span>
+      </div>
+      <div class="bx__txt"><h3>Sample-accurate sync</h3><p>Keep remote recordings aligned with sample-accurate synchronization.</p></div>
+    </article>
+
+    <article class="bx bx--zero">
+      <div class="bx__viz zero" aria-hidden="true">
+        <span class="zero__num">0.0<small>ms</small></span>
+        <div class="zero__meter"><i id="zeroMeter"></i></div>
+        <div class="zero__scale"><span>-60</span><span>-24</span><span>-12</span><span>-6</span><span>0</span></div>
+      </div>
+      <div class="bx__txt"><h3>Zero-latency tracking</h3><p>Record with zero-latency local monitoring and lossless audio quality.</p></div>
+    </article>
+
+    <article class="bx bx--video">
+      <div class="bx__viz call" aria-hidden="true">
+        <img class="call__main" src="assets/img/drummer.jpg" alt="">
+        <img class="call__pip" src="assets/img/host.jpg" alt="">
+        <span class="call__rec"><i></i>Live</span>
+        <div class="call__bar"><span class="call__talk"><svg><use href="#i-mic"/></svg>Talk</span><span class="call__lv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="call__mute">Auto-mute</span></div>
+      </div>
+      <div class="bx__txt"><h3>Built-in video + talk</h3><p>Integrated video and talkback with auto-mute and precision level control.</p></div>
+    </article>
+
+    <article class="bx bx--plane">
+      <div class="bx__viz plane" aria-hidden="true">
+        <div class="plane__side"><div class="hk hk--md" data-mirror="a"><div class="hk__shadow"></div><div class="hk__cap"><i class="hk__ind"></i></div></div><span>Host</span></div>
+        <div class="plane__link"><i></i><i></i><i></i></div>
+        <div class="plane__side"><div class="hk hk--md" data-mirror="b"><div class="hk__shadow"></div><div class="hk__cap"><i class="hk__ind"></i></div></div><span>Guest</span></div>
+      </div>
+      <div class="bx__txt"><h3>Remote control plane</h3><p>Dockable, bi-directional control of remote DAW, plugins, and sound card settings.</p></div>
+    </article>
+
+    <article class="bx bx--file">
+      <div class="bx__viz xfer" aria-hidden="true">
+        <div class="xfer__ruler"><span>1</span><span>5</span><span>9</span><span>13</span><span>17</span><span>21</span></div>
+        <div class="xfer__track"><span>Host · Vox</span><div class="xfer__lane"><i class="xfer__blk xfer__blk--src">Vocal take 3</i></div></div>
+        <div class="xfer__track"><span>Guest · Vox</span><div class="xfer__lane"><i class="xfer__blk xfer__blk--dst">Vocal take 3</i></div></div>
+        <div class="xfer__status"><span>Block transfer</span><span class="xfer__bar"><i></i></span><b class="xfer__pct">100%</b></div>
+      </div>
+      <div class="bx__txt"><h3>File / block transfer</h3><p>Instantly send stems or blocks to target tracks with auto-timeline positioning.</p></div>
+    </article>
+  </div>
+
+  <div class="wrap hostband">
+    <div class="hostband__copy">
+      <h3 class="h3">One Host. Unlimited Guests. Endless Possibilities.</h3>
+      <p>Guests join sessions using SoundBridge's FREE 10-track version. No paid license or subscription required for Guests. Hosting is included with the Everything Bundle; Lifetime License owners can add STUN/TURN connectivity for just $4.99/month.</p>
+    </div>
+    <a class="sovereign" href="#">
+      <svg><use href="#i-server"/></svg>
+      <span><b>Lifetime License Owner?</b><span>Host your own Linux + CoTURN servers to keep traffic private.</span></span>
+      <span class="sovereign__go"><svg><use href="#i-arrow"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<!-- ============ DAW (monitor mockup pull-back) ============ -->
+<section class="daw dark" id="daw">
+  <div class="daw__pin">
+    <div class="daw__scene" id="dawScene">
+      <img class="daw__room" src="assets/img/monitor.jpg" alt="SoundBridge running on a studio display" width="1376" height="768">
+      <div class="daw__screen" id="dawScreen">
+        <img src="assets/img/interface-screen.jpg" alt="" width="1862" height="1048">
+        <span class="daw__glare"></span>
+      </div>
+    </div>
+    <div class="daw__head wrap" id="dawHead">
+      <p class="eyebrow eyebrow--violet">SoundBridge</p>
+      <h2 class="h2">Digital Audio Workstation</h2>
+      <p class="lead">Built for elite film scoring and audio production, on a high-fidelity floating-point engine with native ASIO and Core Audio support.</p>
+    </div>
+  </div>
+  <dl class="specs wrap">
+    <div><dt><span class="num" data-count="192">192</span><small>kHz</small></dt><dd>Floating-point audio engine</dd></div>
+    <div><dt>Ultra-HD</dt><dd>AVC / HEVC / VVC video with per-track Linear Time Mode</dd></div>
+    <div><dt>élastique Pro</dt><dd>zplane time-stretching, aufTAKT beat detection</dd></div>
+    <div><dt>VST</dt><dd>Complete plugin support</dd></div>
+  </dl>
+</section>
+
+<!-- ============ INTERFACE TOUR (hotspots) ============ -->
+<section class="tour light" id="tour">
+  <div class="tour__pin">
+    <div class="wrap tour__head">
+      <div>
+        <p class="eyebrow">Intuitive interface</p>
+        <h2 class="h2">Professional speed, without the friction.</h2>
+      </div>
+      <p class="lead lead--ink">A 64-slot sampler, multi-track automation and MIDI mapping in one streamlined workspace.</p>
+    </div>
+    <div class="wrap tour__stage">
+      <div class="screen" id="screen">
+        <div class="screen__cam" id="screenCam">
+          <img src="assets/img/interface-screen.jpg" alt="SoundBridge interface" width="1862" height="1048">
+          <button class="hot" data-i="0" style="left:61%;top:25%" aria-label="Sequencer"><span>1</span></button>
+          <button class="hot" data-i="1" style="left:10%;top:20%" aria-label="Plugin Browser"><span>2</span></button>
+          <button class="hot" data-i="2" style="left:92%;top:26%" aria-label="Insert Rack"><span>3</span></button>
+          <button class="hot" data-i="3" style="left:22%;top:63%" aria-label="Remote Control Plane"><span>4</span></button>
+          <button class="hot" data-i="4" style="left:83%;top:72%" aria-label="File Transfer"><span>5</span></button>
+          <button class="hot" data-i="5" style="left:50%;top:93.5%" aria-label="Transport Bar"><span>6</span></button>
+        </div>
+        <div class="screen__veil" id="screenVeil"></div>
+          <div class="tcap" id="tcap">
+        <span class="tcap__n" id="tcapN">01</span>
+        <div><b id="tcapT">Sequencer</b><p id="tcapD">Arrange audio, MIDI and video clips on one timeline.</p></div>
+      </div>
+      </div>
+
+    </div>
+    <ol class="wrap tour__seg" id="tourSeg">
+      <li data-i="0"><i></i><span>Sequencer</span></li>
+      <li data-i="1"><i></i><span>Plugin Browser</span></li>
+      <li data-i="2"><i></i><span>Insert Rack</span></li>
+      <li data-i="3"><i></i><span>Control Plane</span></li>
+      <li data-i="4"><i></i><span>File Transfer</span></li>
+      <li data-i="5"><i></i><span>Transport Bar</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FEATURES (carousel) ============ -->
+<section class="features dark" id="features">
+  <div class="wrap features__head">
+    <div>
+      <p class="eyebrow eyebrow--violet">Robust features</p>
+      <h2 class="h2">Everything a session needs.</h2>
+    </div>
+    <div class="features__ctrl">
+      <div class="tabs" role="tablist" id="featTabs">
+        <button role="tab" aria-selected="true" data-cat="collab">Collaborate</button>
+        <button role="tab" aria-selected="false" data-cat="create">Create</button>
+        <button role="tab" aria-selected="false" data-cat="mix">Mix</button>
+        <button role="tab" aria-selected="false" data-cat="space">Workspace</button>
+      </div>
+    </div>
+  </div>
+  <div class="car" id="car">
+    <div class="car__track" id="carTrack"></div>
+  </div>
+  <div class="wrap car__foot">
+    <div class="car__prog"><i id="carProg"></i></div>
+    <span class="car__count" id="carCount">01 / 05</span>
+    <div class="car__btns">
+      <button class="cbtn" id="carPrev" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
+      <button class="cbtn" id="carNext" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE VS PAID ============ -->
+<section class="pricing light" id="pricing">
+  <div class="wrap pricing__head">
+    <p class="eyebrow">Free vs paid</p>
+    <h2 class="h2">Start free. Go limitless.</h2>
+    <p class="lead lead--ink">The free version offers our full 192kHz engine with a 10-track limit. Lifetime holders receive all future updates at no extra cost.</p>
+  </div>
+  <div class="wrap plans">
+    <article class="plan">
+      <header><h3>Free</h3><p>Full 192kHz engine, up to 10 tracks.</p></header>
+      <ul role="list">
+        <li class="no"><svg><use href="#i-x"/></svg>No virtual collaboration features</li>
+        <li class="no"><svg><use href="#i-x"/></svg>Limited to 10 tracks</li>
+        <li class="no"><svg><use href="#i-x"/></svg>No saving beyond 10-track limit</li>
+        <li class="no"><svg><use href="#i-x"/></svg>No sampler access</li>
+        <li class="no more"><svg><use href="#i-x"/></svg>No audio-to-sampler from editor</li>
+        <li class="no more"><svg><use href="#i-x"/></svg>No custom piano roll key names</li>
+      </ul>
+      <a class="btn btn--ink" href="#"><span class="btn__label" data-label="Download free">Download free</span></a>
+    </article>
+    <article class="plan plan--pro">
+      <div class="plan__glow" aria-hidden="true"></div>
+      <header><h3>Premium <span class="chip">Monthly, annual or Lifetime</span></h3><p>Removes all restrictions.</p></header>
+      <ul role="list">
+        <li><svg><use href="#i-check"/></svg>Collaborate remotely with musicians anywhere in the world</li>
+        <li><svg><use href="#i-check"/></svg>Unlimited audio, MIDI, and return tracks</li>
+        <li><svg><use href="#i-check"/></svg>Save, Save As, incremental versions & recoveries</li>
+        <li><svg><use href="#i-check"/></svg>64-slot built-in sampler with layering & envelopes</li>
+        <li class="more"><svg><use href="#i-check"/></svg>Latency compensation for sample-accurate playback and recording</li>
+        <li class="more"><svg><use href="#i-check"/></svg>Bi-directional DAW remote control</li>
+        <li class="more"><svg><use href="#i-check"/></svg>Integrated webcam and talkback</li>
+        <li class="more"><svg><use href="#i-check"/></svg>Low-latency preview and lossless file transfer</li>
+        <li class="more"><svg><use href="#i-check"/></svg>Create samples directly from the Audio Editor</li>
+        <li class="more"><svg><use href="#i-check"/></svg>Custom piano roll key names</li>
+      </ul>
+      <a class="btn btn--lime" href="#"><span class="btn__label" data-label="Get Premium">Get Premium</span><span class="btn__port"><svg><use href="#i-arrow"/></svg></span></a>
+    </article>
+  </div>
+  <div class="wrap pricing__more"><button class="linkbtn linkbtn--ink" id="planMore" aria-expanded="false">Show more <svg><use href="#i-plus"/></svg></button></div>
+</section>
+
+<!-- ============ FX (hardware unit) ============ -->
+<section class="fx dark" id="fx">
+  <div class="wrap fx__grid">
+    <div class="fx__copy">
+      <p class="eyebrow eyebrow--violet">Built-in effects</p>
+      <h2 class="h2">Huge variety of FX.</h2>
+      <p class="lead">From essential EQ and compression to creative delay, modulation, and reverb. Pick an effect, turn the knob, hear it.</p>
+      <button class="sound" data-sound aria-pressed="false">
+        <span class="sound__ic"><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-pause"><use href="#i-pause"/></svg></span>
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound__t">Play the loop</span>
+      </button>
+    </div>
+
+    <div class="hw hw--fx" id="fxUnit">
+      <div class="hw__head">
+        <span class="hw__brand"><img src="assets/img/sb-logo-light.svg" alt="" width="20" height="20">SoundBridge</span>
+        <span class="hw__model">12 Built-in Effects</span>
+      </div>
+      <div class="hw__row">
+        <div class="mod mod--sel">
+          <div class="fxsel" role="radiogroup" aria-label="Effect">
+            <button class="hbtn hbtn--key" data-fx="eq"><i class="led"></i>EQ</button>
+            <button class="hbtn hbtn--key" data-fx="comp"><i class="led"></i>Compressor</button>
+            <button class="hbtn hbtn--key" data-fx="gate"><i class="led"></i>Noise Gate</button>
+            <button class="hbtn hbtn--key" data-fx="delay"><i class="led"></i>Delay</button>
+            <button class="hbtn hbtn--key" data-fx="chorus"><i class="led"></i>Chorus / Flanger</button>
+            <button class="hbtn hbtn--key" data-fx="analyzer"><i class="led"></i>Analyzer</button>
+            <button class="hbtn hbtn--key" data-fx="reverb"><i class="led"></i>Reverb</button>
+            <button class="hbtn hbtn--key" data-fx="phaser"><i class="led"></i>Phaser</button>
+            <button class="hbtn hbtn--key" data-fx="crush"><i class="led"></i>Bit Crusher</button>
+            <button class="hbtn hbtn--key" data-fx="res"><i class="led"></i>Resonance Filter</button>
+            <button class="hbtn hbtn--key" data-fx="limit"><i class="led"></i>Limiter</button>
+            <button class="hbtn hbtn--key" data-fx="filter"><i class="led"></i>Filter Unit</button>
+          </div>
+        </div>
+        <div class="mod mod--amt">
+          <span class="hw__big" id="fxName">Delay</span>
+          <div class="hk-dial">
+            <svg class="hk-scale" viewBox="0 0 200 200" aria-hidden="true"></svg>
+            <span class="hk-dial__min">0</span>
+            <span class="hk-dial__max">100</span>
+            <div class="hk hk--lg" id="fxKnob" role="slider" tabindex="0" aria-label="Effect amount"><div class="hk__shadow"></div><div class="hk__cap"><i class="hk__ind"></i></div></div>
+          </div>
+          <button class="hbtn hbtn--pill" id="fxBypass"><i class="led"></i><span>Bypass</span></button>
+          <div class="hfader" aria-hidden="true">
+            <div class="hfader__slot"><i class="hfader__lv"></i><i class="hfader__lv hfader__lv--b"></i><span class="hfader__cap"></span></div>
+            <span class="hw__lbl">Out</span>
+          </div>
+        </div>
+      </div>
+      <div class="mod mod--scope">
+        <div class="hscreen hscreen--scope">
+          <canvas id="scope"></canvas>
+          <span class="hscreen__tl" id="fxRead">Delay 25%</span>
+          <span class="hscreen__tr" id="fxState">Standby</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="products light" id="products">
+  <div class="wrap products__head">
+    <div>
+      <p class="eyebrow">Instruments</p>
+      <h2 class="h2">Two more ways to spark an idea.</h2>
+    </div>
+    <a class="linkbtn linkbtn--ink" href="#">All Products <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="wrap pcards">
+    <article class="pcard pcard--rit" data-tilt>
+      <div class="pcard__media"><img src="assets/img/ritmix.png" alt="RitMix drum machine interface" width="1920" height="1080"></div>
+      <div class="pcard__body">
+        <h3>RitMix <span>Drum Machine</span></h3>
+        <p>A true "2-for-1" drum machine: an MPC-style pad performer with a full 16-step sequencer in one tight workflow. Build beats fast, evolve patterns live, export MIDI straight into your project.</p>
+        <a class="btn btn--ink btn--sm" href="#"><span class="btn__label" data-label="Get started">Get started</span></a>
+      </div>
+    </article>
+    <article class="pcard pcard--re" data-tilt>
+      <div class="pcard__media"><img src="assets/img/reChord.png" alt="reChord arpeggiator interface" width="1920" height="1080"></div>
+      <div class="pcard__body">
+        <h3>reChord <span>Arpeggiator</span></h3>
+        <p>A pocket-size arpeggiator that turns your chords into incredible melodies. Randomization, velocity sensitivity and beat re-triggering, all from a few knobs.</p>
+        <a class="btn btn--ink btn--sm" href="#"><span class="btn__label" data-label="Get started">Get started</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ REQUIREMENTS ============ -->
+<section class="reqs dark" id="requirements">
+  <div class="reqs__bg"><img src="assets/img/desk.jpg" alt="" width="1376" height="768"></div>
+  <div class="wrap reqs__grid">
+    <div>
+      <p class="eyebrow eyebrow--violet">Minimum requirements</p>
+      <h2 class="h2">Runs on the machine you already own.</h2>
+      <p class="lead">Low-latency performance and rock-solid stability on any workstation.</p>
+    </div>
+    <div class="reqcards">
+      <article class="req">
+        <header><svg><use href="#i-win"/></svg><h3>Windows</h3><span>10 or 11</span></header>
+        <dl>
+          <div><dt>CPU</dt><dd>Intel® Core™ i5 or AMD multi-core</dd></div>
+          <div><dt>RAM</dt><dd>8 GB</dd></div>
+          <div><dt>Display</dt><dd>1280x740</dd></div>
+          <div><dt>Audio</dt><dd>ASIO-compatible hardware</dd></div>
+          <div><dt>Disk</dt><dd>2 GB on the system drive</dd></div>
+        </dl>
+      </article>
+      <article class="req">
+        <header><svg><use href="#i-apple"/></svg><h3>Mac</h3><span>macOS Sonoma 14.0</span></header>
+        <dl>
+          <div><dt>CPU</dt><dd>Intel® Core™ i5 or Apple Silicon</dd></div>
+          <div><dt>RAM</dt><dd>8 GB</dd></div>
+          <div><dt>Display</dt><dd>1280x740</dd></div>
+          <div><dt>Audio</dt><dd>Core Audio-compliant interface recommended</dd></div>
+          <div><dt>Disk</dt><dd>2 GB on the system drive</dd></div>
+        </dl>
+      </article>
+      <p class="req__note">Internet connection required for authorizing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section class="edu light" id="education">
+  <div class="wrap edu__head">
+    <div>
+      <p class="eyebrow">Education</p>
+      <h2 class="h2">Master music production.</h2>
+    </div>
+    <p class="lead lead--ink">Expert-led courses designed to take you from fundamentals to finished tracks.</p>
+  </div>
+  <div class="wrap courses">
+    <a class="course" href="#">
+      <div class="course__img"><img src="assets/img/edu-house.jpg" alt="Pad controller and bass synth" width="1000" height="746"><span class="course__n">01</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
+      <h3>House</h3>
+      <p>Bouncy bass, solid kicks and the most modern House production techniques.</p>
+    </a>
+    <a class="course" href="#">
+      <div class="course__img"><img src="assets/img/edu-trap.jpg" alt="Drum machine with a lantern behind" width="1000" height="746"><span class="course__n">02</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
+      <h3>Trap</h3>
+      <p>Quit sounding generic. Build ethnic soundscapes with hints of the Far East.</p>
+    </a>
+    <a class="course" href="#">
+      <div class="course__img"><img src="assets/img/edu-ambient.jpg" alt="Modular synthesizer" width="1000" height="746"><span class="course__n">03</span><span class="course__play"><svg><use href="#i-play"/></svg>Video summary</span></div>
+      <h3>Ambient</h3>
+      <p>Relaxing, psy-influenced ambient. Meditative soundscapes that put listeners in Zen.</p>
+    </a>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" id="foot">
+  <div class="foot__bg"><img src="assets/img/room.jpg" alt="" width="1584" height="672"></div>
+
+  <div class="wrap foot__cta">
+    <div>
+      <img class="foot__mark" src="assets/img/sb-logo-light.svg" alt="" width="56" height="56">
+      <h2 class="h2">Crafted by musicians.</h2>
+      <p class="lead">To accelerate your workflow, sharpen your focus, and ignite your most creative music yet.</p>
+    </div>
+    <div class="foot__actions">
+      <a class="btn btn--lime" href="#"><span class="btn__label" data-label="Try SoundBridge">Try SoundBridge</span><span class="btn__port"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="btn btn--ghost" href="#"><span class="btn__label" data-label="Join our server"><svg class="btn__ic"><use href="#i-discord"/></svg>Join our server</span></a>
+    </div>
+  </div>
+
+  <div class="wrap foot__panel">
+    <div class="radio">
+      <div class="radio__top">
+        <span class="radio__tag"><i class="dot dot--live"></i>SoundBridge User Radio</span>
+        <span class="radio__freq">FM 88.8</span>
+      </div>
+      <p>Listen to music made with our software products.</p>
+      <div class="radio__row">
+        <button class="radio__play" data-sound aria-pressed="false" aria-label="Play radio"><svg class="ic-play"><use href="#i-play"/></svg><svg class="ic-pause"><use href="#i-pause"/></svg></button>
+        <div class="radio__eq" id="radioEq" aria-hidden="true"></div>
+      </div>
+    </div>
+    <nav class="foot__cols" aria-label="Footer">
+      <div><h4>Quick Links</h4><a href="#top">Home</a><a href="#">Blog</a><a href="#">Redeem Serial Number</a><a href="#education">Education</a></div>
+      <div><h4>Insights</h4><a href="#">Resources</a><a href="#">How-to Articles</a><a href="#">FAQ</a><a href="#">Join Our Server</a></div>
+      <div><h4>Legal</h4><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">EULA</a><a href="#">Copyright Notices</a></div>
+    </nav>
+    <div class="langs">
+      <h4>Available in 10 languages</h4>
+      <ul role="list">
+        <li><img src="assets/img/flags/united_kingdom.svg" alt="">English</li>
+        <li><img src="assets/img/flags/spain.svg" alt="">Español</li>
+        <li><img src="assets/img/flags/germany.svg" alt="">Deutsch</li>
+        <li><img src="assets/img/flags/portugal.svg" alt="">Português</li>
+        <li><img src="assets/img/flags/china.svg" alt="">中文</li>
+        <li><img src="assets/img/flags/russia.svg" alt="">Русский</li>
+        <li><img src="assets/img/flags/south_korea.svg" alt="">한국어</li>
+        <li><img src="assets/img/flags/japan.svg" alt="">日本語</li>
+        <li><img src="assets/img/flags/italy.svg" alt="">Italiano</li>
+        <li><img src="assets/img/flags/france.svg" alt="">Français</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot__giant" id="footGiant">
+    <img src="assets/img/sb-brand-light.svg" alt="SoundBridge">
+  </div>
+
+  <div class="wrap foot__base">
+    <span>© 2026, SoundBridge LLC. All rights reserved.</span>
+    <span class="foot__dev">Developed & maintained by <img src="assets/img/cyber_byte_logo.svg" alt="Cyber Byte" height="18"></span>
+    <a class="foot__top" href="#top">Back to top <span><svg><use href="#i-arrow-up"/></svg></span></a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/hero-gl.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
